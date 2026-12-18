@@ -180,23 +180,21 @@ The tables report average total tokens per classification call.
 
 ## Main Experiment Results
 
-         Examples   Accuracy   Correct Predictions   Average Tokens per Call
-  --------------- ---------- --------------------- -------------------------
-    0 (Zero-shot)        40%                  4/10                    224.50
-                2        30%                  3/10                    265.90
-                3        50%                  5/10                    285.10
-                5        50%                  5/10                    325.10
+ | Examples | Accuracy | Average Tokens per Call |
+|---|---:|---:|
+| Zero-shot (0) | 40.0% | 224.5 |
+| Few-shot (2) | 30.0% | 265.9 |
+| Few-shot (3) | 50.0% | 285.1 |
+| Few-shot (5) | 50.0% | 323.1 |
 
-### Results analysis
+-### Key Observations
 
--   **Zero-shot:** Achieved 40% accuracy and used the fewest tokens per
-    call.
--   **2-shot:** Achieved 30% accuracy. Adding two examples did not
-    improve performance over zero-shot in this run.
--   **3-shot:** Achieved 50% accuracy, correctly classifying 5 of the 10
-    tickets.
--   **5-shot:** Also achieved 50% accuracy, with higher token usage than
-    3-shot.
+- Zero-shot achieved 40% accuracy with the lowest token usage (224.5 tokens per call).
+- Few-shot with 2 examples achieved 30% accuracy, performing worse than zero-shot.
+- Few-shot with 3 examples achieved the highest accuracy of 50%, using 285.1 tokens per call.
+- Few-shot with 5 examples also achieved 50% accuracy but required 323.1 tokens per call.
+- Three examples provided the best balance between accuracy and token efficiency in this experiment.
+- Adding more examples did not guarantee better classification performance.
 
 ### Best number of examples
 
@@ -457,24 +455,13 @@ support resuming experiments.
 -   Investigate prompt optimization and improved classification
     instructions.
 
-## Conclusion
+### Conclusion
 
-This project compared zero-shot and few-shot prompting using Qwen 2.5
-0.5B through Ollama. In the main comparison, zero-shot achieved 40%
-accuracy, while 3-shot and 5-shot achieved 50%. Three examples provided
-the best observed balance between accuracy and token consumption because
-five examples did not improve accuracy further.
+The experiment compared zero-shot prompting with 2-shot, 3-shot, and 5-shot prompting using the same 10 customer support tickets and the Qwen2.5:0.5b model.
 
-The additional experiments showed that example ordering affected
-predictions. Introducing one deliberately incorrect example changed some
-individual predictions but did not change overall accuracy in this run.
-Dynamic example selection demonstrated the use of embedding-based
-retrieval, although it achieved 30% accuracy in this evaluation.
+Few-shot prompting did not consistently outperform zero-shot prompting. The 3-shot and 5-shot approaches achieved the highest accuracy of 50%, while 3-shot used fewer tokens per call.
 
-Overall, the experiments show that few-shot prompting depends not only
-on the number of examples, but also on their relevance, correctness, and
-order, as well as the capabilities of the model.
-
+Therefore, 3-shot prompting provided the best balance between accuracy and token cost in this experiment. The results demonstrate that example quality and selection can matter more than simply increasing the number of examples.
 ------------------------------------------------------------------------
 
 **Project:** Few-Shot Prompting -- Zero-Shot vs Few-Shot Evaluation\

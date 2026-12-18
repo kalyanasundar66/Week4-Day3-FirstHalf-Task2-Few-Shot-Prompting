@@ -33,7 +33,7 @@ Category: Account Access
 Ticket: I can sign in, but the dashboard is displaying a blank screen.
 Category: Technical Support
 
-Ticket: I would like to know whether you offer a student subscription.
+Ticket: Do you offer discounted subscription plans for university students?
 Category: General Inquiry
 
 Return only one category name. Do not provide explanations.
