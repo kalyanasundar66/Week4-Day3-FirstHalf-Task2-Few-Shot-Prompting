@@ -4,3 +4,7 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 .DS_Store
+
+# Experiment checkpoints
+results/*checkpoint*.json
+results/checkpoint.json

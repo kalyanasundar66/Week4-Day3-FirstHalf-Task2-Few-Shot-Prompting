@@ -1,0 +1,41 @@
+experiment,ticket_id,ticket,expected_category,prediction,raw_prediction,correct,input_tokens,output_tokens,total_tokens
+Zero-shot (0),1,"I paid for the premium plan, but the payment appears twice in my bank statement.",Billing,Billing,Billing,True,225,2,227
+Zero-shot (0),2,The mobile application closes whenever I try to upload a document.,Technical Support,Technical Support,Technical Support,True,220,3,223
+Zero-shot (0),3,I changed my phone number and now I cannot access my account.,Account Access,Technical Support,Technical Support,False,221,3,224
+Zero-shot (0),4,I cancelled my order yesterday. Can you return the money?,Refund,Billing,Billing,False,220,2,222
+Zero-shot (0),5,I would like to know whether you offer a student subscription.,General Inquiry,Technical Support,Technical Support,False,220,3,223
+Zero-shot (0),6,The invoice says I owe more than the amount shown during checkout.,Billing,Billing,Billing,True,221,2,223
+Zero-shot (0),7,"I can open the website, but none of the buttons respond.",Technical Support,Technical Support,Technical Support,True,221,3,224
+Zero-shot (0),8,I forgot my password and the password recovery email never arrived.,Account Access,Technical Support,Technical Support,False,220,3,223
+Zero-shot (0),9,"I want to cancel my plan. Also, will I receive my last payment back?",Refund,Technical Support,Technical Support,False,225,3,228
+Zero-shot (0),10,"My payment went through, but I do not understand why the invoice is still pending.",Billing,Technical Support,Technical Support,False,225,3,228
+Few-shot (2),1,"I paid for the premium plan, but the payment appears twice in my bank statement.",Billing,Billing,Billing,True,267,2,269
+Few-shot (2),2,The mobile application closes whenever I try to upload a document.,Technical Support,Billing,Billing,False,262,2,264
+Few-shot (2),3,I changed my phone number and now I cannot access my account.,Account Access,Billing,Billing,False,263,2,265
+Few-shot (2),4,I cancelled my order yesterday. Can you return the money?,Refund,Billing,Billing,False,262,2,264
+Few-shot (2),5,I would like to know whether you offer a student subscription.,General Inquiry,Technical Support,Technical Support,False,262,3,265
+Few-shot (2),6,The invoice says I owe more than the amount shown during checkout.,Billing,Billing,Billing,True,263,2,265
+Few-shot (2),7,"I can open the website, but none of the buttons respond.",Technical Support,Billing,Billing,False,263,2,265
+Few-shot (2),8,I forgot my password and the password recovery email never arrived.,Account Access,Billing,Billing,False,262,2,264
+Few-shot (2),9,"I want to cancel my plan. Also, will I receive my last payment back?",Refund,Billing,Billing,False,267,2,269
+Few-shot (2),10,"My payment went through, but I do not understand why the invoice is still pending.",Billing,Billing,Billing,True,267,2,269
+Few-shot (3),1,"I paid for the premium plan, but the payment appears twice in my bank statement.",Billing,Billing,Billing,True,286,2,288
+Few-shot (3),2,The mobile application closes whenever I try to upload a document.,Technical Support,Billing,Billing,False,281,2,283
+Few-shot (3),3,I changed my phone number and now I cannot access my account.,Account Access,Account Access,Account Access,True,282,3,285
+Few-shot (3),4,I cancelled my order yesterday. Can you return the money?,Refund,Billing,Billing,False,281,2,283
+Few-shot (3),5,I would like to know whether you offer a student subscription.,General Inquiry,Technical Support,Technical Support,False,281,3,284
+Few-shot (3),6,The invoice says I owe more than the amount shown during checkout.,Billing,Billing,Billing,True,282,2,284
+Few-shot (3),7,"I can open the website, but none of the buttons respond.",Technical Support,Billing,Billing,False,282,2,284
+Few-shot (3),8,I forgot my password and the password recovery email never arrived.,Account Access,Account Access,Account Access,True,281,3,284
+Few-shot (3),9,"I want to cancel my plan. Also, will I receive my last payment back?",Refund,Billing,Billing,False,286,2,288
+Few-shot (3),10,"My payment went through, but I do not understand why the invoice is still pending.",Billing,Billing,Billing,True,286,2,288
+Few-shot (5),1,"I paid for the premium plan, but the payment appears twice in my bank statement.",Billing,Billing,Billing,True,326,2,328
+Few-shot (5),2,The mobile application closes whenever I try to upload a document.,Technical Support,Billing,Billing,False,321,2,323
+Few-shot (5),3,I changed my phone number and now I cannot access my account.,Account Access,Account Access,Account Access,True,322,3,325
+Few-shot (5),4,I cancelled my order yesterday. Can you return the money?,Refund,Billing,Billing,False,321,2,323
+Few-shot (5),5,I would like to know whether you offer a student subscription.,General Inquiry,Technical Support,Technical Support,False,321,3,324
+Few-shot (5),6,The invoice says I owe more than the amount shown during checkout.,Billing,Billing,Billing,True,322,2,324
+Few-shot (5),7,"I can open the website, but none of the buttons respond.",Technical Support,Billing,Billing,False,322,2,324
+Few-shot (5),8,I forgot my password and the password recovery email never arrived.,Account Access,Account Access,Account Access,True,321,3,324
+Few-shot (5),9,"I want to cancel my plan. Also, will I receive my last payment back?",Refund,Billing,Billing,False,326,2,328
+Few-shot (5),10,"My payment went through, but I do not understand why the invoice is still pending.",Billing,Billing,Billing,True,326,2,328

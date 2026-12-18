@@ -1,0 +1,21 @@
+condition,ticket_id,ticket,expected_category,prediction,correct,input_tokens,output_tokens,total_tokens
+Correct Examples,1,"I paid for the premium plan, but the payment appears twice in my bank statement.",Billing,General Inquiry,False,323,3,326
+Correct Examples,2,The mobile application closes whenever I try to upload a document.,Technical Support,Technical Support,True,318,3,321
+Correct Examples,3,I changed my phone number and now I cannot access my account.,Account Access,Account Access,True,319,3,322
+Correct Examples,4,I cancelled my order yesterday. Can you return the money?,Refund,Refund,True,318,3,321
+Correct Examples,5,I would like to know whether you offer a student subscription.,General Inquiry,General Inquiry,True,318,3,321
+Correct Examples,6,The invoice says I owe more than the amount shown during checkout.,Billing,Billing,True,319,2,321
+Correct Examples,7,"I can open the website, but none of the buttons respond.",Technical Support,General Inquiry,False,319,3,322
+Correct Examples,8,I forgot my password and the password recovery email never arrived.,Account Access,Account Access,True,318,3,321
+Correct Examples,9,"I want to cancel my plan. Also, will I receive my last payment back?",Refund,General Inquiry,False,323,3,326
+Correct Examples,10,"My payment went through, but I do not understand why the invoice is still pending.",Billing,General Inquiry,False,323,3,326
+One Wrong Example,1,"I paid for the premium plan, but the payment appears twice in my bank statement.",Billing,General Inquiry,False,322,3,325
+One Wrong Example,2,The mobile application closes whenever I try to upload a document.,Technical Support,Technical Support,True,317,3,320
+One Wrong Example,3,I changed my phone number and now I cannot access my account.,Account Access,Account Access,True,318,3,321
+One Wrong Example,4,I cancelled my order yesterday. Can you return the money?,Refund,Refund,True,317,3,320
+One Wrong Example,5,I would like to know whether you offer a student subscription.,General Inquiry,General Inquiry,True,317,3,320
+One Wrong Example,6,The invoice says I owe more than the amount shown during checkout.,Billing,Billing,True,318,2,320
+One Wrong Example,7,"I can open the website, but none of the buttons respond.",Technical Support,General Inquiry,False,318,3,321
+One Wrong Example,8,I forgot my password and the password recovery email never arrived.,Account Access,Account Access,True,317,3,320
+One Wrong Example,9,"I want to cancel my plan. Also, will I receive my last payment back?",Refund,General Inquiry,False,322,3,325
+One Wrong Example,10,"My payment went through, but I do not understand why the invoice is still pending.",Billing,General Inquiry,False,322,3,325

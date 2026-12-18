@@ -1,0 +1,5 @@
+experiment,examples,total_tickets,correct_predictions,accuracy_percent,average_tokens_per_call
+Zero-shot (0),0,10,4,40.0,224.5
+Few-shot (2),2,10,3,30.0,265.9
+Few-shot (3),3,10,5,50.0,285.1
+Few-shot (5),5,10,5,50.0,325.1

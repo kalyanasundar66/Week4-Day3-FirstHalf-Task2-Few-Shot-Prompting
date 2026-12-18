@@ -1,79 +1,79 @@
-# Few-Shot Prompting: Zero-Shot vs 2-Shot vs 3-Shot vs 5-Shot
+# Few-Shot Prompting: Zero-Shot vs Few-Shot Evaluation
 
 ## Project Overview
 
-This project evaluates how the number of examples provided in a prompt affects the performance of a Large Language Model (LLM) on a customer support ticket classification task.
+This project evaluates how the number and selection of examples in a prompt affect a Large Language Model (LLM) when classifying customer support tickets.
 
-Four prompting strategies were tested:
+The experiments compare four prompting strategies:
 
 - Zero-shot prompting (0 examples)
 - Few-shot prompting with 2 examples
 - Few-shot prompting with 3 examples
 - Few-shot prompting with 5 examples
 
-The experiments were conducted using the same 10 customer support tickets and the same local language model to compare classification accuracy and token usage.
+The project also investigates the effect of example ordering, deliberately introducing an incorrect example, and dynamically retrieving examples using embedding similarity.
 
-The project also explores the trade-off between prompt examples, accuracy, and token consumption.
+All classification experiments use the same local language model, Qwen 2.5 0.5B, through Ollama.
 
 ## Objectives
 
-1. Create prompts containing 2, 3, and 5 examples.
-2. Evaluate all prompting strategies using the same 10 test tickets.
-3. Measure classification accuracy for each strategy.
-4. Record token usage per classification call.
-5. Compare how the number of examples affects model performance.
-6. Identify the best-performing prompting strategy.
-7. Understand the trade-off between accuracy and token cost.
-8. Explore how few-shot prompting can improve task performance.
+1. Compare zero-shot prompting with 2-shot, 3-shot, and 5-shot prompting.
+2. Evaluate all configurations using the same 10 test tickets.
+3. Measure classification accuracy and average tokens per call.
+4. Investigate whether example ordering affects model predictions.
+5. Evaluate the effect of introducing one incorrectly labeled example.
+6. Implement dynamic example selection using embedding similarity.
+7. Identify the best balance between classification accuracy and token consumption.
+8. Understand when few-shot prompting may be more useful than zero-shot prompting.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Experiment implementation |
-| Ollama | Run the LLM locally |
-| Qwen 2.5 0.5B | Ticket classification model |
+| Ollama | Local LLM execution |
+| Qwen 2.5 0.5B | Customer support ticket classification |
+| Sentence Transformers | Generate semantic embeddings |
+| all-MiniLM-L6-v2 | Embedding model for dynamic retrieval |
+| Scikit-learn | Cosine similarity |
+| Pandas | Results processing |
 | JSON | Store training examples and test tickets |
-| Pandas | Results processing and reporting |
-| Scikit-learn | Embedding similarity for dynamic example selection |
-| Sentence Transformers | Semantic embedding generation |
 | CSV | Export experiment results |
-| Git & GitHub | Version control and project submission |
+| Git and GitHub | Version control |
 
 ## Model Configuration
 
 | Parameter | Value |
 |---|---|
-| Model | `qwen2.5:0.5b` |
+| LLM | `qwen2.5:0.5b` |
 | Runtime | Ollama |
 | Execution | Local CPU inference |
 | Temperature | 0 |
-| Test dataset size | 10 tickets |
-| Number of experiments | 4 |
-| Total classification calls | 40 |
+| Test dataset | 10 tickets |
+| Classification categories | 5 |
 
-The experiments were executed locally using Ollama, avoiding external LLM API calls and API usage charges.
+The experiments were executed locally using Ollama, without relying on paid external LLM API calls.
 
 ## Dataset Description
 
-The project uses customer support ticket examples covering five categories.
+The project uses customer support tickets belonging to five categories.
 
 ### Classification Categories
 
 | Category | Description |
 |---|---|
-| Billing | Payment issues, duplicate charges, and invoice discrepancies |
-| Technical Support | Application errors, crashes, and technical problems |
-| Account Access | Login issues, forgotten passwords, and locked accounts |
+| Billing | Payment issues, charges, and invoice discrepancies |
 | Refund | Cancellation and requests to return payments |
+| Account Access | Login problems, password recovery, and locked accounts |
+| Technical Support | Application errors and technical malfunctions |
 | General Inquiry | Questions about products, subscriptions, and services |
 
 ### Dataset Files
 
-- `training_examples.json` – Contains labeled examples used in few-shot prompts.
-- `test_tickets.json` – Contains 10 customer support tickets with expected categories.
+- `data/training_examples.json` – Contains labeled examples used in few-shot prompting.
+- `data/test_tickets.json` – Contains the 10 test tickets and their expected categories.
 
-All four experiments use the same test dataset to maintain a consistent evaluation basis.
+The same test dataset was used for the main prompting comparison to maintain a consistent evaluation basis.
 
 ## Project Structure
 
@@ -88,19 +88,26 @@ Few-Shot-Prompting/
 │   ├── zero_shot.txt
 │   ├── few_shot_2.txt
 │   ├── few_shot_3.txt
-│   └── few_shot_5.txt
+│   ├── few_shot_5.txt
+│   └── backup/
 │
 ├── src/
 │   ├── __init__.py
 │   ├── classifier.py
 │   ├── experiments.py
 │   ├── evaluation.py
-│   └── dynamic_examples.py
+│   ├── dynamic_examples.py
+│   ├── fair_experiments.py
+│   ├── example_order_experiment.py
+│   ├── wrong_example_experiment.py
+│   └── dynamic_example_experiment.py
 │
 ├── results/
-│   ├── checkpoint_ollama.json
-│   ├── detailed_results.csv
-│   └── experiment_summary.csv
+│   ├── fair_experiment_summary.csv
+│   ├── fair_detailed_results.csv
+│   ├── example_order_results.csv
+│   ├── wrong_example_results.csv
+│   └── dynamic_example_results.csv
 │
 ├── main.py
 ├── config.py
@@ -110,31 +117,26 @@ Few-Shot-Prompting/
 └── README.md
 ```
 
+*Note: Checkpoint JSON files are generated during experiments and may be excluded from Git using `.gitignore`.*
+
 ## Experiment Methodology
 
-Four experiments were conducted using the same local model and test dataset.
+### Experiment 1: Main Fair Prompt Comparison
 
-### Experiment 1: Zero-Shot Prompting
+Four prompt configurations were tested:
 
-The model received classification instructions and a customer support ticket without any labeled examples.
+- Zero-shot: Instructions without labeled examples.
+- 2-shot: Instructions with two labeled examples.
+- 3-shot: Instructions with three labeled examples.
+- 5-shot: Instructions with five labeled examples.
 
-### Experiment 2: Few-Shot Prompting with 2 Examples
+The revised prompts use shared classification decision rules. This helps make the comparison more consistent by keeping the task instructions and classification definitions aligned.
 
-Two labeled examples were included in the prompt to demonstrate the expected classification behavior.
-
-### Experiment 3: Few-Shot Prompting with 3 Examples
-
-Three labeled examples were provided to give the model additional classification context.
-
-### Experiment 4: Few-Shot Prompting with 5 Examples
-
-Five labeled examples were included to examine whether increasing the number of examples improved classification accuracy.
+Each configuration was evaluated against the same 10 test tickets.
 
 ### Evaluation Metrics
 
 **Accuracy**
-
-Accuracy was calculated using:
 
 ```text
 Accuracy = (Correct Predictions / Total Predictions) × 100
@@ -142,111 +144,196 @@ Accuracy = (Correct Predictions / Total Predictions) × 100
 
 **Tokens per Call**
 
-Token usage was collected from Ollama's response metadata:
+Token usage was collected from Ollama response metadata:
 
 - Input tokens: `prompt_eval_count`
 - Output tokens: `eval_count`
 - Total tokens: Input tokens + Output tokens
 
-The average total tokens per call were calculated for each experiment.
+The reported token usage is the average total tokens per classification call.
 
-## Experimental Results
+## Main Experiment Results: Revised Prompts
 
-All four experiments were completed successfully using 10 test tickets each.
+<-- MAIN SUBMISSION RESULTS -->
 
-### Submission Results Table
-
-| Examples | Accuracy | Tokens per Call |
-|---|---:|---:|
-| Zero-shot (0) | 40% | 149.0 |
-| Few-shot (2) | 30% | 128.8 |
-| Few-shot (3) | 30% | 142.8 |
-| Few-shot (5) | 30% | 176.8 |
+| Examples | Accuracy | Average Tokens per Call |
+|---:|---:|---:|
+| 0 (Zero-shot) | 40% | 224.50 |
+| 2 | 30% | 265.90 |
+| 3 | 50% | 285.10 |
+| 5 | 50% | 325.10 |
 
 ### Accuracy Comparison
 
 | Prompting Strategy | Correct Predictions | Incorrect Predictions |
 |---|---:|---:|
 | Zero-shot | 4 | 6 |
-| Few-shot (2) | 3 | 7 |
-| Few-shot (3) | 3 | 7 |
-| Few-shot (5) | 3 | 7 |
+| 2-shot | 3 | 7 |
+| 3-shot | 5 | 5 |
+| 5-shot | 5 | 5 |
 
-### Token Usage Comparison
+### Results Analysis
 
-| Prompting Strategy | Average Tokens per Call |
-|---|---:|
-| Zero-shot | 149.0 |
-| Few-shot (2) | 128.8 |
-| Few-shot (3) | 142.8 |
-| Few-shot (5) | 176.8 |
+**Zero-shot prompting**
 
-## Results Analysis
+- Achieved 40% accuracy.
+- Correctly classified 4 out of 10 tickets.
+- Used the lowest average number of tokens among the four configurations.
 
-### 1. Zero-Shot Prompting
+**Few-shot prompting with 2 examples**
 
-Zero-shot prompting achieved the highest accuracy of 40%, correctly classifying 4 out of 10 tickets.
+- Achieved 30% accuracy.
+- Correctly classified 3 out of 10 tickets.
+- Used more tokens per call than zero-shot prompting without improving accuracy.
 
-It performed better than the tested few-shot configurations with this particular model and dataset.
+**Few-shot prompting with 3 examples**
 
-### 2. Few-Shot Prompting with 2 Examples
+- Achieved 50% accuracy.
+- Correctly classified 5 out of 10 tickets.
+- Improved accuracy by 10 percentage points compared with zero-shot prompting.
 
-The 2-example configuration achieved 30% accuracy.
+**Few-shot prompting with 5 examples**
 
-It recorded the lowest average token usage at 128.8 tokens per call.
+- Also achieved 50% accuracy.
+- Correctly classified 5 out of 10 tickets.
+- Used more tokens per call than the 3-example configuration.
 
-Although it was the most token-efficient configuration, its classification accuracy was lower than zero-shot prompting.
+### Best Number of Examples
 
-### 3. Few-Shot Prompting with 3 Examples
+**Three examples provided the best balance between accuracy and token consumption in the main experiment.**
 
-The 3-example configuration also achieved 30% accuracy.
+The 3-shot and 5-shot configurations both achieved 50% accuracy. However, the 3-shot configuration used an average of 285.10 tokens per call, compared with 325.10 for 5-shot.
 
-Increasing the examples from 2 to 3 did not improve classification accuracy and increased average token consumption.
-
-### 4. Few-Shot Prompting with 5 Examples
-
-The 5-example configuration achieved 30% accuracy and recorded the highest average token usage at 176.8 tokens per call.
-
-Adding more examples did not improve the classification performance in this experiment.
-
-## Key Observations
-
-1. Zero-shot prompting achieved the highest observed accuracy of 40%.
-2. Few-shot prompting did not improve accuracy for this particular model and dataset.
-3. The 2-example configuration had the lowest average token usage.
-4. Increasing the number of examples from 2 to 5 increased token consumption without improving accuracy.
-5. More examples do not automatically guarantee better LLM performance.
-6. The smaller 0.5B model may have difficulty interpreting examples and distinguishing semantically similar categories.
-
-## Best Number of Examples
-
-Based on the observed results, **zero-shot prompting was the best-performing configuration for accuracy**, achieving 40%.
-
-However, the 2-example configuration was the most token-efficient, using an average of 128.8 tokens per call.
+That is approximately 40 fewer tokens per call, or 12.3% less token usage than 5-shot, with the same observed accuracy.
 
 Therefore:
 
-- Best accuracy: Zero-shot (0 examples)
-- Lowest token usage: Few-shot (2 examples)
-- Best few-shot accuracy: 2, 3, and 5 examples tied at 30%
+- Best observed accuracy: 3-shot and 5-shot (50%).
+- Best balance of accuracy and token usage: 3-shot.
+- Lowest token usage: Zero-shot (224.50 tokens per call).
 
-For this particular experiment, adding more examples did not provide a measurable accuracy benefit.
+## Experiment 2: Example Order Comparison
+
+This experiment investigated whether changing the order of the same five examples affected classification accuracy.
+
+The original five examples were tested in their original order and then in reverse order. The test tickets and classification model remained the same.
+
+### Results
+
+| Condition | Accuracy | Average Tokens per Call |
+|---|---:|---:|
+| Original order | 60% | 322.70 |
+| Reverse order | 30% | 322.70 |
+
+### Observation
+
+The original ordering achieved 60% accuracy, while the reversed ordering achieved 30%.
+
+The difference was 30 percentage points, even though the average token usage remained the same.
+
+### Conclusion
+
+In this experiment, example ordering influenced the predictions of the Qwen 2.5 0.5B model. However, this result is specific to the selected examples, model, and test dataset. Further testing would be needed to establish whether the same effect occurs consistently.
+
+## Experiment 3: Effect of One Incorrect Example
+
+This experiment evaluated whether one incorrectly labeled example affected classification performance.
+
+The five-example prompt was tested in two conditions:
+
+1. Correct Examples: All five examples had their original labels.
+2. One Wrong Example: The student subscription example was deliberately changed from `General Inquiry` to `Billing`.
+
+### Results
+
+| Condition | Accuracy | Average Tokens per Call |
+|---|---:|---:|
+| Correct Examples | 60% | 322.70 |
+| One Wrong Example | 60% | 321.70 |
+
+### Observation
+
+Both conditions achieved 60% accuracy. None of the 10 predictions changed after introducing the incorrect example.
+
+### Conclusion
+
+The deliberately incorrect example did not measurably affect the model's predictions in this particular experiment. However, incorrect examples can still mislead other models or affect different tasks. The result should not be interpreted as evidence that incorrect examples are harmless.
+
+## Experiment 4: Dynamic Example Selection Using Embeddings
+
+### Objective
+
+Instead of using the same fixed examples for every ticket, this experiment dynamically retrieves the three most semantically similar training examples for each incoming ticket.
+
+### Implementation
+
+| Component | Configuration |
+|---|---|
+| Embedding model | `all-MiniLM-L6-v2` |
+| Similarity method | Cosine similarity |
+| Training examples | 10 |
+| Examples selected per ticket | Top 3 |
+| Classification model | `qwen2.5:0.5b` |
+
+### Workflow
+
+1. Load the labeled training examples.
+2. Generate embeddings for the training tickets.
+3. Generate an embedding for the incoming test ticket.
+4. Calculate cosine similarity between the test ticket and training examples.
+5. Select the three most similar examples.
+6. Add the selected examples to the classification prompt.
+7. Classify the ticket using the local LLM.
+8. Record predictions, similarity scores, and token usage.
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Test tickets | 10 |
+| Correct predictions | 3 |
+| Accuracy | 30% |
+| Average tokens per call | 286.30 |
+| Examples retrieved per ticket | 3 |
+
+### Observation
+
+Dynamic selection achieved 30% accuracy and used an average of 286.30 tokens per call.
+
+It used fewer tokens than the static five-example experiment in the separate example-order/incorrect-example tests (286.30 compared with 322.70).
+
+However, semantic similarity does not always identify examples with the correct classification label. Some retrieved examples had similar wording but belonged to different categories.
+
+### Conclusion
+
+Embedding-based retrieval provides a way to select relevant examples for each ticket rather than using a fixed prompt. However, semantic similarity alone does not guarantee classification accuracy. Retrieval should also consider label consistency and category relevance.
+
+## Overall Key Observations
+
+1. In the revised main comparison, 3-shot and 5-shot prompting achieved the highest accuracy at 50%.
+2. Three examples provided the best balance between accuracy and token consumption.
+3. Adding more examples did not improve accuracy beyond the 3-shot result.
+4. Example ordering produced a 30-percentage-point accuracy difference in the separate ordering experiment.
+5. One deliberately incorrect example did not change predictions in the tested setup.
+6. Dynamic embedding-based retrieval achieved 30% accuracy, showing that semantic similarity does not always correspond to the correct classification category.
+7. Results may vary with model size, prompt wording, example selection, and dataset composition.
 
 ## When Is Few-Shot Prompting Better Than Zero-Shot Prompting?
 
-1. Few-shot prompting is useful when a task requires specific output formats or classification patterns that may not be obvious from instructions alone.
-2. It helps when a model needs examples of ambiguous cases or less common categories.
-3. It is useful for specialized tasks where providing labeled examples helps demonstrate the expected behavior.
-4. Zero-shot prompting may be preferable for simpler tasks when instructions are already clear and additional examples increase token usage without improving accuracy.
+1. Few-shot prompting is useful when a task requires a specific output format or classification convention.
+2. It helps when examples demonstrate ambiguous cases or edge cases that are difficult to explain using instructions alone.
+3. It can improve consistency when the model needs to follow a particular labeling pattern.
+4. Examples should be accurate, representative, and carefully ordered because unnecessary or misleading examples can increase token usage without improving accuracy.
 
 ## Limitations
 
-- The experiment used only 10 test tickets, so the results are preliminary.
-- The Qwen 2.5 0.5B model is relatively small and may struggle with complex classification decisions.
-- Results may vary with a different model, dataset, prompt wording, or example selection.
-- Only one example ordering was tested for each few-shot configuration.
-- The experiment does not establish that few-shot prompting is generally less effective than zero-shot prompting.
-- A larger and more diverse evaluation dataset would provide a more reliable comparison.
+- The test dataset contains only 10 tickets, so the measured accuracy is preliminary.
+- Qwen 2.5 0.5B is a small language model and may struggle with complex classification decisions.
+- Results may vary with different models, datasets, prompts, and example selections.
+- The ordering experiment tested only the original and reversed order.
+- The incorrect-example experiment tested only one deliberately changed example.
+- Embedding similarity does not guarantee that retrieved examples have the correct classification label.
+- A larger test dataset and repeated experiments would provide more reliable conclusions.
 
 ## How to Run the Project
 
@@ -264,13 +351,11 @@ cd Week4-Day3-FirstHalf-Task2-Few-Shot-Prompting
 
 ### 3. Create a Virtual Environment
 
-```bash
+```powershell
 python -m venv .venv
 ```
 
-### 4. Activate the Virtual Environment
-
-Windows PowerShell:
+### 4. Activate the Environment
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -278,7 +363,7 @@ Windows PowerShell:
 
 ### 5. Install Dependencies
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
 ```
 
@@ -290,49 +375,72 @@ https://ollama.com/
 
 Pull the model:
 
-```bash
+```powershell
 ollama pull qwen2.5:0.5b
 ```
 
+Make sure the Ollama service is running before executing the experiments.
+
 ### 7. Run the Experiments
 
-From the project root:
+Run the main revised prompt comparison:
 
-```bash
-python -m src.experiments
+```powershell
+python -m src.fair_experiments
 ```
 
-The program runs the four prompting strategies and saves the results.
+Run the example-order experiment:
+
+```powershell
+python -m src.example_order_experiment
+```
+
+Run the incorrect-example experiment:
+
+```powershell
+python -m src.wrong_example_experiment
+```
+
+Run the dynamic example-selection experiment:
+
+```powershell
+python -m src.dynamic_example_experiment
+```
 
 ## Generated Results
 
-The following files are generated inside the `results/` directory:
+The experiments export their results to the `results/` directory.
 
 | File | Description |
 |---|---|
-| `checkpoint_ollama.json` | Stores completed experiment results and supports resuming |
-| `detailed_results.csv` | Contains individual predictions and token usage |
-| `experiment_summary.csv` | Contains accuracy and average token usage for each strategy |
+| `fair_experiment_summary.csv` | Summary of revised zero-shot and few-shot results |
+| `fair_detailed_results.csv` | Individual predictions and token usage for the main comparison |
+| `example_order_results.csv` | Original versus reversed example-order results |
+| `wrong_example_results.csv` | Correct versus deliberately incorrect example results |
+| `dynamic_example_results.csv` | Dynamic retrieval predictions, selected examples, and token usage |
+
+Checkpoint JSON files are also used by the experiments to preserve progress and support resuming.
 
 ## Future Improvements
 
 - Increase the test dataset to at least 100–500 tickets.
-- Evaluate larger models to compare classification performance.
-- Test different example ordering strategies.
-- Introduce an intentionally incorrect example to measure its impact.
-- Implement embedding-based dynamic example selection.
-- Compare static few-shot prompts against dynamically selected examples.
-- Evaluate precision, recall, and F1-score for each category.
+- Evaluate larger language models.
+- Repeat experiments with multiple example orderings.
+- Test different incorrectly labeled examples.
+- Improve dynamic retrieval by considering both semantic similarity and category relevance.
+- Compare static and dynamic few-shot prompting on larger datasets.
+- Evaluate precision, recall, and F1-score for each classification category.
+- Investigate prompt optimization and improved classification instructions.
 
 ## Conclusion
 
-This project compared zero-shot and few-shot prompting using a local Qwen 2.5 0.5B model through Ollama.
+This project compared zero-shot and few-shot prompting using Qwen 2.5 0.5B through Ollama.
 
-Zero-shot prompting achieved the highest accuracy of 40%, while few-shot configurations achieved 30%. The 2-example configuration recorded the lowest average token usage.
+In the revised main comparison, zero-shot achieved 40% accuracy, while 3-shot and 5-shot achieved 50%. Three examples provided the best balance between accuracy and token consumption because five examples did not improve accuracy further.
 
-The results demonstrate that adding more examples does not necessarily improve classification performance. Prompt quality, example relevance, model capability, and task complexity all influence the effectiveness of few-shot prompting.
+The additional experiments showed that example ordering can affect predictions, while the single deliberately incorrect example tested did not change the results. Dynamic example selection demonstrated the potential of embedding-based retrieval, although its accuracy was 30% in this evaluation.
 
-The experiment also demonstrates how local LLM execution can be used to evaluate prompt engineering techniques without relying on paid API calls.
+Overall, the experiments demonstrate that the effectiveness of few-shot prompting depends not only on the number of examples, but also on their relevance, correctness, ordering, and the capabilities of the language model.
 
 ---
 
