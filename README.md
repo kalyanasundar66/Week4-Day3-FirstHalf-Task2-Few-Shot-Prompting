@@ -75,6 +75,17 @@ The project uses customer support tickets belonging to five categories.
 
 The same test dataset was used for the main prompting comparison to maintain a consistent evaluation basis.
 
+### Edge Cases and Ambiguous Ticket Examples
+
+The training dataset includes examples designed to distinguish between similar customer support requests:
+
+1. **Billing vs Refund:** A duplicate payment without a refund request is classified as Billing, while a duplicate payment with an explicit request to return the money is classified as Refund.
+2. **Account Access:** Tickets involving locked accounts, password recovery, or inability to sign in are classified as Account Access.
+3. **Technical Support:** Tickets describing application crashes, blank dashboards, or unresponsive website controls are classified as Technical Support.
+4. **General Inquiry:** Questions about subscription plans, available features, and product information are classified as General Inquiry.
+
+These examples help demonstrate how few-shot prompting provides reference cases for distinguishing between related categories.
+
 ## Project Structure
 
 ```text
@@ -300,9 +311,9 @@ Instead of using the same fixed examples for every ticket, this experiment dynam
 
 Dynamic selection achieved 30% accuracy and used an average of 286.30 tokens per call.
 
-It used fewer tokens than the static five-example experiment in the separate example-order/incorrect-example tests (286.30 compared with 322.70).
+The dynamic retrieval experiment was conducted separately from the static few-shot experiments. Although its observed token usage was lower than the separate 5-shot example-order and incorrect-example experiments, this should not be interpreted as a controlled performance comparison.
 
-However, semantic similarity does not always identify examples with the correct classification label. Some retrieved examples had similar wording but belonged to different categories.
+Semantic similarity does not always identify examples with the correct classification label. Some retrieved examples had similar wording but belonged to different categories.
 
 ### Conclusion
 
