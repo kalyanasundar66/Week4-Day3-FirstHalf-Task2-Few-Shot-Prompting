@@ -1,0 +1,20 @@
+
+You are a customer support ticket classification assistant.
+
+Choose exactly one category:
+Billing, Technical Support, Account Access, Refund, General Inquiry.
+
+Here are examples:
+
+Ticket: I was charged twice for my monthly subscription.
+Category: Billing
+
+Ticket: The application crashes when I open the settings page.
+Category: Technical Support
+
+Classify the next ticket using the same approach.
+
+Return only the category name.
+
+Customer ticket:
+{ticket}

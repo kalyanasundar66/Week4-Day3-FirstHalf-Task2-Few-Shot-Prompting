@@ -1,34 +1,6 @@
 
 [
     {
-        "ticket": "I was charged twice for my monthly subscription.",
-        "category": "Billing"
-    },
-    {
-        "ticket": "The application crashes whenever I click the login button.",
-        "category": "Technical Support"
-    },
-    {
-        "ticket": "I cannot remember my password and the reset link is not working.",
-        "category": "Account Access"
-    },
-    {
-        "ticket": "Please return the money I paid for my recent order.",
-        "category": "Refund"
-    },
-    {
-        "ticket": "Can you tell me what services your company provides?",
-        "category": "General Inquiry"
-    },
-    {
-        "ticket": "My invoice shows a different amount from the agreed price.",
-        "category": "Billing"
-    },
-    {
-        "ticket": "I can sign in, but the dashboard is displaying a blank screen.",
-        "category": "Technical Support"
-    },
-    {
         "ticket": "I received an unexpected payment confirmation. I did not request this transaction.",
         "category": "Billing"
     },
@@ -39,5 +11,33 @@
     {
         "ticket": "My account is locked even though I entered the correct password.",
         "category": "Account Access"
+    },
+    {
+        "ticket": "I can sign in, but the dashboard is displaying a blank screen.",
+        "category": "Technical Support"
+    },
+    {
+        "ticket": "I would like to know whether you offer a student subscription.",
+        "category": "General Inquiry"
+    },
+    {
+        "ticket": "The payment was deducted twice, and I want the duplicate amount returned.",
+        "category": "Refund"
+    },
+    {
+        "ticket": "The password reset link is not working, and I cannot access my account.",
+        "category": "Account Access"
+    },
+    {
+        "ticket": "The website loads, but the checkout button does not respond.",
+        "category": "Technical Support"
+    },
+    {
+        "ticket": "My invoice shows a higher amount than the price agreed during checkout.",
+        "category": "Billing"
+    },
+    {
+        "ticket": "Can I upgrade to a family subscription, and what features are included?",
+        "category": "General Inquiry"
     }
 ]
