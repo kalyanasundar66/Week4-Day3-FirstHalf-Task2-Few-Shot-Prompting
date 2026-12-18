@@ -17,8 +17,8 @@
         "category": "Technical Support"
     },
     {
-        "ticket": "I would like to know whether you offer a student subscription.",
-        "category": "General Inquiry"
+       "ticket": "Do you offer discounted subscription plans for university students?",
+       "category": "General Inquiry"
     },
     {
         "ticket": "The payment was deducted twice, and I want the duplicate amount returned.",
