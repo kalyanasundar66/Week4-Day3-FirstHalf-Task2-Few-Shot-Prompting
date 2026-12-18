@@ -75,46 +75,64 @@ The examples cover related categories that can be confused:
 - Application crashes and unresponsive controls are categorized as Technical Support.
 - Questions about subscription plans and product features are categorized as General Inquiry.
 
-The student-subscription example in the training data was reworded to avoid an exact duplicate of a test ticket, reducing direct train/test overlap for that example.
+**Dataset limitation:** The General Inquiry training example about student subscriptions is semantically similar to test ticket 5, which also asks about a student subscription. Although the wording is different, this is a potential near-duplicate and may influence that ticket's result, especially during dynamic retrieval.
 
 ## Project Structure
 
 ```text
 Few-Shot-Prompting/
+│
 ├── data/
 │   ├── training_examples.json
 │   └── test_tickets.json
+│
 ├── prompts/
 │   ├── zero_shot.txt
 │   ├── few_shot_2.txt
 │   ├── few_shot_3.txt
 │   ├── few_shot_5.txt
 │   └── backup/
+│       ├── zero_shot.txt
+│       ├── few_shot_2.txt
+│       ├── few_shot_3.txt
+│       └── few_shot_5.txt
+│
+├── results/
+│   ├── checkpoint.json
+│   ├── checkpoint_ollama.json
+│   ├── checkpoint_fair.json
+│   ├── detailed_results.csv
+│   ├── dynamic_example_checkpoint.json
+│   ├── dynamic_example_results.csv
+│   ├── example_order_checkpoint.json
+│   ├── example_order_results.csv
+│   ├── experiment_summary.csv
+│   ├── fair_detailed_results.csv
+│   ├── fair_experiment_summary.csv
+│   ├── wrong_example_checkpoint.json
+│   └── wrong_example_results.csv
+│
 ├── src/
 │   ├── __init__.py
 │   ├── classifier.py
-│   ├── experiments.py
-│   ├── evaluation.py
+│   ├── dynamic_example_experiment.py
 │   ├── dynamic_examples.py
-│   ├── fair_experiments.py
+│   ├── evaluation.py
 │   ├── example_order_experiment.py
-│   ├── wrong_example_experiment.py
-│   └── dynamic_example_experiment.py
-├── results/
-│   ├── fair_experiment_summary.csv
-│   ├── fair_detailed_results.csv
-│   ├── example_order_results.csv
-│   ├── wrong_example_results.csv
-│   └── dynamic_example_results.csv
-├── main.py
-├── config.py
-├── requirements.txt
-├── .env.example
+│   ├── experiments.py
+│   ├── fair_experiments.py
+│   └── wrong_example_experiment.py
+│
 ├── .gitignore
+├── config.py
+├── main.py
+├── requirements.txt
+├── test_gemini.py
+├── test_ollama.py
 └── README.md
 ```
 
-Checkpoint JSON files may be generated during runs and excluded from version control.
+Checkpoint JSON files store experiment progress and allow scripts to resume. They are included in the current repository.
 
 ## Experiment Methodology
 
@@ -210,6 +228,7 @@ This experiment compared a prompt containing correctly labeled examples with a p
 Both conditions achieved 50% accuracy. However, individual predictions changed.
 
 For example:
+
 - Ticket 1 changed from Billing to Account Access.
 - Ticket 8 changed from General Inquiry to Account Access.
 
@@ -280,6 +299,7 @@ This experiment was run separately from the static prompt comparison. Its token 
 ## Limitations
 
 - The test dataset contains only 10 tickets, so measured accuracy is preliminary.
+- One General Inquiry training example is semantically similar to a test ticket, creating potential train/test overlap.
 - Qwen 2.5 0.5B is a small language model and may struggle with complex classification decisions.
 - Results may vary with different models, datasets, prompts, and example selections.
 - The ordering experiment tested only the original and reversed order.
@@ -316,43 +336,63 @@ python -m pip install -r requirements.txt
 
 ### 5. Install and Start Ollama
 
-Install Ollama from [https://ollama.com/](https://ollama.com/), then pull the model:
+Install Ollama from https://ollama.com/.
+
+Pull the model:
 
 ```powershell
 ollama pull qwen2.5:0.5b
 ```
 
+Check that the model is available:
+
+```powershell
+ollama list
+```
+
 Make sure the Ollama service is running before executing the experiments.
 
-### 6. Run the Experiments
+### 6. Run the Experiments in Order
 
-**Main zero-shot and few-shot comparison:**
+**Step 1: Main zero-shot and few-shot comparison**
 
 ```powershell
 python -m src.fair_experiments
 ```
 
-**Example-order experiment:**
+This runs all four configurations using the same 10 test tickets and produces the main comparison CSV files.
+
+**Step 2: Example-order experiment**
 
 ```powershell
 python -m src.example_order_experiment
 ```
 
-**Incorrect-example experiment:**
+**Step 3: Incorrect-example experiment**
 
 ```powershell
 python -m src.wrong_example_experiment
 ```
 
-**Dynamic example-selection experiment:**
+**Step 4: Dynamic example-selection bonus**
 
 ```powershell
 python -m src.dynamic_example_experiment
 ```
 
-## Generated Results
+The dynamic experiment downloads or loads `all-MiniLM-L6-v2` through Sentence Transformers.
 
-The experiments export results to the `results/` directory.
+### 7. Check the Results
+
+Open the `results/` directory to inspect the generated CSV files.
+
+**Important checkpoint note:** The experiment scripts skip tickets that are already recorded in their checkpoint files. If you modify prompts, examples, or test data and need a fresh run, back up and remove the corresponding checkpoint file before rerunning the experiment.
+
+The main fair comparison uses `results/checkpoint_fair.json`.
+
+The additional experiments use their own checkpoint files.
+
+## Generated Results
 
 | File | Description |
 |---|---|
@@ -361,12 +401,15 @@ The experiments export results to the `results/` directory.
 | `example_order_results.csv` | Original versus reversed example-order results |
 | `wrong_example_results.csv` | Correct versus deliberately incorrect example results |
 | `dynamic_example_results.csv` | Dynamic retrieval predictions, selected examples, and token usage |
+| `experiment_summary.csv` | Results from the original experiment runner |
+| `detailed_results.csv` | Detailed results from the original experiment runner |
 
-Checkpoint JSON files may also be generated to preserve progress and support resuming experiments.
+Checkpoint JSON files preserve progress and support resuming experiments.
 
 ## Future Improvements
 
 - Increase the test dataset to at least 100–500 tickets.
+- Replace semantically similar training and test examples to reduce data overlap.
 - Evaluate larger language models.
 - Repeat experiments with multiple example orderings.
 - Test different incorrectly labeled examples.
@@ -387,8 +430,8 @@ Therefore, 3-shot prompting provided the best balance between accuracy and token
 
 **Project:** Few-Shot Prompting -- Zero-Shot vs Few-Shot Evaluation  
 **Author:** Kalyana Sundar  
-**GitHub:** [kalyanasundar66](https://github.com/kalyanasundar66)  
-**Repository:** [Week4-Day3-FirstHalf-Task2-Few-Shot-Prompting](https://github.com/kalyanasundar66/Week4-Day3-FirstHalf-Task2-Few-Shot-Prompting)  
+**GitHub:** https://github.com/kalyanasundar66  
+**Repository:** https://github.com/kalyanasundar66/Week4-Day3-FirstHalf-Task2-Few-Shot-Prompting  
 **Model:** Qwen 2.5 0.5B  
 **Runtime:** Ollama  
 **Language:** Python
