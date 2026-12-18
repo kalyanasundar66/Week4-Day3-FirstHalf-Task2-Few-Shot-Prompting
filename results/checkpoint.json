@@ -1,0 +1,196 @@
+{
+    "Zero-shot (0)": [
+        {
+            "ticket_id": 1,
+            "ticket": "I paid for the premium plan, but the payment appears twice in my bank statement.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "correct": true,
+            "input_tokens": 130,
+            "output_tokens": 1,
+            "total_tokens": 350
+        },
+        {
+            "ticket_id": 2,
+            "ticket": "The mobile application closes whenever I try to upload a document.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 125,
+            "output_tokens": 2,
+            "total_tokens": 308
+        },
+        {
+            "ticket_id": 3,
+            "ticket": "I changed my phone number and now I cannot access my account.",
+            "expected_category": "Account Access",
+            "prediction": "Account Access",
+            "correct": true,
+            "input_tokens": 126,
+            "output_tokens": 2,
+            "total_tokens": 320
+        },
+        {
+            "ticket_id": 4,
+            "ticket": "I cancelled my order yesterday. Can you return the money?",
+            "expected_category": "Refund",
+            "prediction": "Refund",
+            "correct": true,
+            "input_tokens": 125,
+            "output_tokens": 1,
+            "total_tokens": 354
+        },
+        {
+            "ticket_id": 5,
+            "ticket": "I would like to know whether you offer a student subscription.",
+            "expected_category": "General Inquiry",
+            "prediction": "General Inquiry",
+            "correct": true,
+            "input_tokens": 125,
+            "output_tokens": 2,
+            "total_tokens": 531
+        },
+        {
+            "ticket_id": 6,
+            "ticket": "The invoice says I owe more than the amount shown during checkout.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "correct": true,
+            "input_tokens": 126,
+            "output_tokens": 1,
+            "total_tokens": 332
+        },
+        {
+            "ticket_id": 7,
+            "ticket": "I can open the website, but none of the buttons respond.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 126,
+            "output_tokens": 2,
+            "total_tokens": 400
+        },
+        {
+            "ticket_id": 8,
+            "ticket": "I forgot my password and the password recovery email never arrived.",
+            "expected_category": "Account Access",
+            "prediction": "Account Access",
+            "correct": true,
+            "input_tokens": 125,
+            "output_tokens": 2,
+            "total_tokens": 395
+        },
+        {
+            "ticket_id": 9,
+            "ticket": "I want to cancel my plan. Also, will I receive my last payment back?",
+            "expected_category": "Refund",
+            "prediction": "Refund",
+            "correct": true,
+            "input_tokens": 130,
+            "output_tokens": 1,
+            "total_tokens": 377
+        },
+        {
+            "ticket_id": 10,
+            "ticket": "My payment went through, but I do not understand why the invoice is still pending.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "correct": true,
+            "input_tokens": 130,
+            "output_tokens": 1,
+            "total_tokens": 352
+        }
+    ],
+    "Few-shot (2)": [
+        {
+            "ticket_id": 1,
+            "ticket": "I paid for the premium plan, but the payment appears twice in my bank statement.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "correct": true,
+            "input_tokens": 111,
+            "output_tokens": 1,
+            "total_tokens": 320
+        },
+        {
+            "ticket_id": 2,
+            "ticket": "The mobile application closes whenever I try to upload a document.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 106,
+            "output_tokens": 2,
+            "total_tokens": 309
+        },
+        {
+            "ticket_id": 3,
+            "ticket": "I changed my phone number and now I cannot access my account.",
+            "expected_category": "Account Access",
+            "prediction": "Account Access",
+            "correct": true,
+            "input_tokens": 107,
+            "output_tokens": 2,
+            "total_tokens": 295
+        },
+        {
+            "ticket_id": 4,
+            "ticket": "I cancelled my order yesterday. Can you return the money?",
+            "expected_category": "Refund",
+            "prediction": "Refund",
+            "correct": true,
+            "input_tokens": 106,
+            "output_tokens": 1,
+            "total_tokens": 277
+        },
+        {
+            "ticket_id": 5,
+            "ticket": "I would like to know whether you offer a student subscription.",
+            "expected_category": "General Inquiry",
+            "prediction": "General Inquiry",
+            "correct": true,
+            "input_tokens": 106,
+            "output_tokens": 2,
+            "total_tokens": 440
+        },
+        {
+            "ticket_id": 6,
+            "ticket": "The invoice says I owe more than the amount shown during checkout.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "correct": true,
+            "input_tokens": 107,
+            "output_tokens": 1,
+            "total_tokens": 412
+        },
+        {
+            "ticket_id": 7,
+            "ticket": "I can open the website, but none of the buttons respond.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 107,
+            "output_tokens": 2,
+            "total_tokens": 342
+        },
+        {
+            "ticket_id": 8,
+            "ticket": "I forgot my password and the password recovery email never arrived.",
+            "expected_category": "Account Access",
+            "prediction": "Account Access",
+            "correct": true,
+            "input_tokens": 106,
+            "output_tokens": 2,
+            "total_tokens": 360
+        },
+        {
+            "ticket_id": 9,
+            "ticket": "I want to cancel my plan. Also, will I receive my last payment back?",
+            "expected_category": "Refund",
+            "prediction": "Refund",
+            "correct": true,
+            "input_tokens": 111,
+            "output_tokens": 1,
+            "total_tokens": 399
+        }
+    ]
+}

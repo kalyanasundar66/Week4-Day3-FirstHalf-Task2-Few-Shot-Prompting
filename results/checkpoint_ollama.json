@@ -1,0 +1,450 @@
+{
+    "Zero-shot (0)": [
+        {
+            "ticket_id": 1,
+            "ticket": "I paid for the premium plan, but the payment appears twice in my bank statement.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": true,
+            "input_tokens": 150,
+            "output_tokens": 2,
+            "total_tokens": 152
+        },
+        {
+            "ticket_id": 2,
+            "ticket": "The mobile application closes whenever I try to upload a document.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 145,
+            "output_tokens": 3,
+            "total_tokens": 148
+        },
+        {
+            "ticket_id": 3,
+            "ticket": "I changed my phone number and now I cannot access my account.",
+            "expected_category": "Account Access",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": false,
+            "input_tokens": 146,
+            "output_tokens": 2,
+            "total_tokens": 148
+        },
+        {
+            "ticket_id": 4,
+            "ticket": "I cancelled my order yesterday. Can you return the money?",
+            "expected_category": "Refund",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": false,
+            "input_tokens": 145,
+            "output_tokens": 2,
+            "total_tokens": 147
+        },
+        {
+            "ticket_id": 5,
+            "ticket": "I would like to know whether you offer a student subscription.",
+            "expected_category": "General Inquiry",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 145,
+            "output_tokens": 3,
+            "total_tokens": 148
+        },
+        {
+            "ticket_id": 6,
+            "ticket": "The invoice says I owe more than the amount shown during checkout.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": true,
+            "input_tokens": 146,
+            "output_tokens": 2,
+            "total_tokens": 148
+        },
+        {
+            "ticket_id": 7,
+            "ticket": "I can open the website, but none of the buttons respond.",
+            "expected_category": "Technical Support",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": false,
+            "input_tokens": 146,
+            "output_tokens": 2,
+            "total_tokens": 148
+        },
+        {
+            "ticket_id": 8,
+            "ticket": "I forgot my password and the password recovery email never arrived.",
+            "expected_category": "Account Access",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": false,
+            "input_tokens": 145,
+            "output_tokens": 2,
+            "total_tokens": 147
+        },
+        {
+            "ticket_id": 9,
+            "ticket": "I want to cancel my plan. Also, will I receive my last payment back?",
+            "expected_category": "Refund",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": false,
+            "input_tokens": 150,
+            "output_tokens": 2,
+            "total_tokens": 152
+        },
+        {
+            "ticket_id": 10,
+            "ticket": "My payment went through, but I do not understand why the invoice is still pending.",
+            "expected_category": "Billing",
+            "prediction": "Billing",
+            "raw_prediction": "Billing",
+            "correct": true,
+            "input_tokens": 150,
+            "output_tokens": 2,
+            "total_tokens": 152
+        }
+    ],
+    "Few-shot (2)": [
+        {
+            "ticket_id": 1,
+            "ticket": "I paid for the premium plan, but the payment appears twice in my bank statement.",
+            "expected_category": "Billing",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 129,
+            "output_tokens": 3,
+            "total_tokens": 132
+        },
+        {
+            "ticket_id": 2,
+            "ticket": "The mobile application closes whenever I try to upload a document.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 124,
+            "output_tokens": 3,
+            "total_tokens": 127
+        },
+        {
+            "ticket_id": 3,
+            "ticket": "I changed my phone number and now I cannot access my account.",
+            "expected_category": "Account Access",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 125,
+            "output_tokens": 3,
+            "total_tokens": 128
+        },
+        {
+            "ticket_id": 4,
+            "ticket": "I cancelled my order yesterday. Can you return the money?",
+            "expected_category": "Refund",
+            "prediction": "Refund",
+            "raw_prediction": "Refund",
+            "correct": true,
+            "input_tokens": 124,
+            "output_tokens": 3,
+            "total_tokens": 127
+        },
+        {
+            "ticket_id": 5,
+            "ticket": "I would like to know whether you offer a student subscription.",
+            "expected_category": "General Inquiry",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 124,
+            "output_tokens": 3,
+            "total_tokens": 127
+        },
+        {
+            "ticket_id": 6,
+            "ticket": "The invoice says I owe more than the amount shown during checkout.",
+            "expected_category": "Billing",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 125,
+            "output_tokens": 3,
+            "total_tokens": 128
+        },
+        {
+            "ticket_id": 7,
+            "ticket": "I can open the website, but none of the buttons respond.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 125,
+            "output_tokens": 3,
+            "total_tokens": 128
+        },
+        {
+            "ticket_id": 8,
+            "ticket": "I forgot my password and the password recovery email never arrived.",
+            "expected_category": "Account Access",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 124,
+            "output_tokens": 3,
+            "total_tokens": 127
+        },
+        {
+            "ticket_id": 9,
+            "ticket": "I want to cancel my plan. Also, will I receive my last payment back?",
+            "expected_category": "Refund",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 129,
+            "output_tokens": 3,
+            "total_tokens": 132
+        },
+        {
+            "ticket_id": 10,
+            "ticket": "My payment went through, but I do not understand why the invoice is still pending.",
+            "expected_category": "Billing",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 129,
+            "output_tokens": 3,
+            "total_tokens": 132
+        }
+    ],
+    "Few-shot (3)": [
+        {
+            "ticket_id": 1,
+            "ticket": "I paid for the premium plan, but the payment appears twice in my bank statement.",
+            "expected_category": "Billing",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 143,
+            "output_tokens": 3,
+            "total_tokens": 146
+        },
+        {
+            "ticket_id": 2,
+            "ticket": "The mobile application closes whenever I try to upload a document.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 138,
+            "output_tokens": 3,
+            "total_tokens": 141
+        },
+        {
+            "ticket_id": 3,
+            "ticket": "I changed my phone number and now I cannot access my account.",
+            "expected_category": "Account Access",
+            "prediction": "Account Access",
+            "raw_prediction": "Account Access",
+            "correct": true,
+            "input_tokens": 139,
+            "output_tokens": 3,
+            "total_tokens": 142
+        },
+        {
+            "ticket_id": 4,
+            "ticket": "I cancelled my order yesterday. Can you return the money?",
+            "expected_category": "Refund",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 138,
+            "output_tokens": 3,
+            "total_tokens": 141
+        },
+        {
+            "ticket_id": 5,
+            "ticket": "I would like to know whether you offer a student subscription.",
+            "expected_category": "General Inquiry",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 138,
+            "output_tokens": 3,
+            "total_tokens": 141
+        },
+        {
+            "ticket_id": 6,
+            "ticket": "The invoice says I owe more than the amount shown during checkout.",
+            "expected_category": "Billing",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 139,
+            "output_tokens": 3,
+            "total_tokens": 142
+        },
+        {
+            "ticket_id": 7,
+            "ticket": "I can open the website, but none of the buttons respond.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 139,
+            "output_tokens": 3,
+            "total_tokens": 142
+        },
+        {
+            "ticket_id": 8,
+            "ticket": "I forgot my password and the password recovery email never arrived.",
+            "expected_category": "Account Access",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 138,
+            "output_tokens": 3,
+            "total_tokens": 141
+        },
+        {
+            "ticket_id": 9,
+            "ticket": "I want to cancel my plan. Also, will I receive my last payment back?",
+            "expected_category": "Refund",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 143,
+            "output_tokens": 3,
+            "total_tokens": 146
+        },
+        {
+            "ticket_id": 10,
+            "ticket": "My payment went through, but I do not understand why the invoice is still pending.",
+            "expected_category": "Billing",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 143,
+            "output_tokens": 3,
+            "total_tokens": 146
+        }
+    ],
+    "Few-shot (5)": [
+        {
+            "ticket_id": 1,
+            "ticket": "I paid for the premium plan, but the payment appears twice in my bank statement.",
+            "expected_category": "Billing",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 177,
+            "output_tokens": 3,
+            "total_tokens": 180
+        },
+        {
+            "ticket_id": 2,
+            "ticket": "The mobile application closes whenever I try to upload a document.",
+            "expected_category": "Technical Support",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": true,
+            "input_tokens": 172,
+            "output_tokens": 3,
+            "total_tokens": 175
+        },
+        {
+            "ticket_id": 3,
+            "ticket": "I changed my phone number and now I cannot access my account.",
+            "expected_category": "Account Access",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 173,
+            "output_tokens": 3,
+            "total_tokens": 176
+        },
+        {
+            "ticket_id": 4,
+            "ticket": "I cancelled my order yesterday. Can you return the money?",
+            "expected_category": "Refund",
+            "prediction": "Refund",
+            "raw_prediction": "Refund",
+            "correct": true,
+            "input_tokens": 172,
+            "output_tokens": 3,
+            "total_tokens": 175
+        },
+        {
+            "ticket_id": 5,
+            "ticket": "I would like to know whether you offer a student subscription.",
+            "expected_category": "General Inquiry",
+            "prediction": "Technical Support",
+            "raw_prediction": "Technical Support",
+            "correct": false,
+            "input_tokens": 172,
+            "output_tokens": 3,
+            "total_tokens": 175
+        },
+        {
+            "ticket_id": 6,
+            "ticket": "The invoice says I owe more than the amount shown during checkout.",
+            "expected_category": "Billing",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 173,
+            "output_tokens": 3,
+            "total_tokens": 176
+        },
+        {
+            "ticket_id": 7,
+            "ticket": "I can open the website, but none of the buttons respond.",
+            "expected_category": "Technical Support",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 173,
+            "output_tokens": 3,
+            "total_tokens": 176
+        },
+        {
+            "ticket_id": 8,
+            "ticket": "I forgot my password and the password recovery email never arrived.",
+            "expected_category": "Account Access",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 172,
+            "output_tokens": 3,
+            "total_tokens": 175
+        },
+        {
+            "ticket_id": 9,
+            "ticket": "I want to cancel my plan. Also, will I receive my last payment back?",
+            "expected_category": "Refund",
+            "prediction": "Refund",
+            "raw_prediction": "Refund",
+            "correct": true,
+            "input_tokens": 177,
+            "output_tokens": 3,
+            "total_tokens": 180
+        },
+        {
+            "ticket_id": 10,
+            "ticket": "My payment went through, but I do not understand why the invoice is still pending.",
+            "expected_category": "Billing",
+            "prediction": "General Inquiry",
+            "raw_prediction": "General Inquiry",
+            "correct": false,
+            "input_tokens": 177,
+            "output_tokens": 3,
+            "total_tokens": 180
+        }
+    ]
+}

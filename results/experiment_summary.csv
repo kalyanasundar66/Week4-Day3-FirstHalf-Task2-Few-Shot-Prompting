@@ -1,0 +1,5 @@
+Examples,Accuracy (%),Tokens per call
+Zero-shot (0),40.0,149.0
+Few-shot (2),30.0,128.8
+Few-shot (3),30.0,142.8
+Few-shot (5),30.0,176.8

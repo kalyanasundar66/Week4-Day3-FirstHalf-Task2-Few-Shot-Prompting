@@ -1,0 +1,43 @@
+
+[
+    {
+        "ticket": "I was charged twice for my monthly subscription.",
+        "category": "Billing"
+    },
+    {
+        "ticket": "The application crashes whenever I click the login button.",
+        "category": "Technical Support"
+    },
+    {
+        "ticket": "I cannot remember my password and the reset link is not working.",
+        "category": "Account Access"
+    },
+    {
+        "ticket": "Please return the money I paid for my recent order.",
+        "category": "Refund"
+    },
+    {
+        "ticket": "Can you tell me what services your company provides?",
+        "category": "General Inquiry"
+    },
+    {
+        "ticket": "My invoice shows a different amount from the agreed price.",
+        "category": "Billing"
+    },
+    {
+        "ticket": "I can sign in, but the dashboard is displaying a blank screen.",
+        "category": "Technical Support"
+    },
+    {
+        "ticket": "I received an unexpected payment confirmation. I did not request this transaction.",
+        "category": "Billing"
+    },
+    {
+        "ticket": "I want to stop my subscription and get back the latest payment.",
+        "category": "Refund"
+    },
+    {
+        "ticket": "My account is locked even though I entered the correct password.",
+        "category": "Account Access"
+    }
+]

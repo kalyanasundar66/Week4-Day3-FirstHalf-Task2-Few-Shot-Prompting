@@ -1,0 +1,6 @@
+ollama
+pandas
+python-dotenv
+sentence-transformers
+scikit-learn
+tabulate

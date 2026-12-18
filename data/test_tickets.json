@@ -1,0 +1,53 @@
+
+[
+    {
+        "id": 1,
+        "ticket": "I paid for the premium plan, but the payment appears twice in my bank statement.",
+        "expected_category": "Billing"
+    },
+    {
+        "id": 2,
+        "ticket": "The mobile application closes whenever I try to upload a document.",
+        "expected_category": "Technical Support"
+    },
+    {
+        "id": 3,
+        "ticket": "I changed my phone number and now I cannot access my account.",
+        "expected_category": "Account Access"
+    },
+    {
+        "id": 4,
+        "ticket": "I cancelled my order yesterday. Can you return the money?",
+        "expected_category": "Refund"
+    },
+    {
+        "id": 5,
+        "ticket": "I would like to know whether you offer a student subscription.",
+        "expected_category": "General Inquiry"
+    },
+    {
+        "id": 6,
+        "ticket": "The invoice says I owe more than the amount shown during checkout.",
+        "expected_category": "Billing"
+    },
+    {
+        "id": 7,
+        "ticket": "I can open the website, but none of the buttons respond.",
+        "expected_category": "Technical Support"
+    },
+    {
+        "id": 8,
+        "ticket": "I forgot my password and the password recovery email never arrived.",
+        "expected_category": "Account Access"
+    },
+    {
+        "id": 9,
+        "ticket": "I want to cancel my plan. Also, will I receive my last payment back?",
+        "expected_category": "Refund"
+    },
+    {
+        "id": 10,
+        "ticket": "My payment went through, but I do not understand why the invoice is still pending.",
+        "expected_category": "Billing"
+    }
+]
