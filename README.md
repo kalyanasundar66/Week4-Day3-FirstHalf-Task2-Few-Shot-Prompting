@@ -165,8 +165,6 @@ The reported token usage is the average total tokens per classification call.
 
 ## Main Experiment Results: Revised Prompts
 
-<-- MAIN SUBMISSION RESULTS -->
-
 | Examples | Accuracy | Average Tokens per Call |
 |---:|---:|---:|
 | 0 (Zero-shot) | 40% | 224.50 |
